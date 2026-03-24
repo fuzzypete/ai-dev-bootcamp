@@ -1,276 +1,379 @@
 # AI-Assisted Development Bootcamp
 
-A self-paced guide from "I've never built anything" to shipping features on a
-production codebase. Every phase produces something real.
+A self-paced guide where you build something you care about, learn to
+work with AI and Forge, and discover why software architecture exists
+by feeling the need for it yourself.
 
 ---
 
 ## How this works
 
 You're going to build things — not read about building things. AI is your
-partner throughout. The skills you're learning aren't "how to code" — they're
-"how to think clearly enough that AI can code for you, and how to tell when
-it's wrong."
+partner throughout. The skills you're learning aren't "how to code" —
+they're "how to think clearly enough that AI can code for you, and how to
+tell when it's wrong."
 
-Each phase has a goal, a deliverable, and a checkpoint. Don't move on until
-the checkpoint feels solid. There's no rush.
+Each phase has a goal, a deliverable, and checkpoint questions. Don't
+move on until the checkpoint feels solid. There's no rush.
 
 ---
 
-## Phase 1: Discovery & First Build
+## Phase 0: Discovery
 
-**Goal:** Ship something you actually care about.
+**Goal:** Find a project tied to your interests and make it tiny.
 
-**Duration:** 2-3 weeks
+**Duration:** 1 session
 
-### Step 1: Find your project
-Start with `00-discovery-prompt.md`. Have the conversation. Pick the project.
+Follow `00-discovery-prompt.md`. Have the two conversations. End with
+your five-item project brief:
 
-### Step 2: Set up your environment
-Have Claude walk you through:
-- Installing your tools (VS Code, git, whatever the project needs)
-- Creating a GitHub account and repo
-- Basic terminal/command line usage
+1. One project idea
+2. One smallest possible version
+3. One "hello" milestone
+4. One next feature
+5. One reason it's fun
 
-Don't try to learn everything. Learn just enough to start. Ask the AI
-"what's the minimum I need to get started?" and trust the answer.
+That's it. Don't start building yet — just know what you're building and
+why you care.
 
-### Step 3: Build with Claude Code
-This is where it gets fun. Open Claude Code in your project directory and
-start building. Talk to it like a collaborator:
-- "I want the app to do X. Where do I start?"
+### Checkpoint questions
+- What are you building, in one sentence?
+- What's the smallest version that does something real?
+- Why will you still care about this in two weeks?
+
+---
+
+## Phase 1: Tiny Build
+
+**Goal:** Build your "hello \<interest\>" milestone and prove it works.
+
+**Duration:** 1-2 weeks
+
+### Step 1: Set up your environment
+
+Have your AI walk you through the minimum setup:
+- A code editor (VS Code or Cursor)
+- Git and a GitHub account
+- Whatever your project needs (Python, Node, etc.)
+
+Don't try to learn everything. Ask the AI: "What's the minimum I need to
+get started?" and trust the answer.
+
+### Step 2: Build your hello milestone
+
+Open your AI coding tool (Claude Code, Cursor, GitHub Copilot, etc.) in
+your project directory and start building. Talk to it like a collaborator:
+- "I want to build [your hello milestone]. Where do I start?"
 - "This isn't working. Here's what I see: [error]. What's wrong?"
 - "I don't understand what this code does. Explain it to me."
 
+Your hello milestone should be one input, one action, one output. No
+more. If you're tempted to add something, write it down for later and
+stay focused.
+
+### Step 3: Add tests
+
+Ask your AI to help you write 2-3 tests that prove your app works:
+- "Write a test that checks [the main thing your app does]"
+- "Write a test for what happens when the input is wrong"
+
+Run the tests. Watch them pass. Break something on purpose and watch
+them fail. That's the point — tests catch mistakes before you do.
+
+### Step 4: Change one thing
+
+Pick something small and change it. A label, a calculation, a message.
+Then add a test for the change. This is the basic loop you'll use
+forever: **change, test, verify.**
+
 Things you'll learn by doing (not by studying):
-- **Git** — because Claude commits code and you need to understand what changed
-- **Testing** — because Claude writes tests and you'll see them pass and fail
-- **Debugging** — because AI code has bugs and you'll need to figure out why
-- **Reading code** — because you need to understand what Claude wrote before
-  you can tell it what to change
+- **Git** — because the AI commits code and you need to understand what
+  changed
+- **Testing** — because you'll see tests pass and fail
+- **Debugging** — because AI code has bugs and you'll need to figure out
+  why
+- **Reading code** — because you need to understand what the AI wrote
+  before you can tell it what to change
 
-### Step 4: Ship it
-Deploy your project somewhere real:
-- A website on Vercel/Netlify
-- A bot running on a server
-- A CLI tool others can install
-- An app in a store
-
-It doesn't have to be perfect. It has to be live and working.
-
-### Checkpoint
-- [ ] You have a working project that you built with AI help
-- [ ] It's in a git repo with meaningful commit history
-- [ ] It's deployed/accessible somewhere
-- [ ] You can explain what it does and how it works at a high level
-- [ ] You can open Claude Code and make a change confidently
+### Checkpoint questions
+- Can you run your app and show someone what it does?
+- Can you run the tests and explain what they check?
+- What happens when you give it bad input?
+- What did the AI get wrong while building this, and how did you fix it?
 
 ---
 
-## Phase 2: Thinking Before Building
+## Phase 2: Tiny Forge
 
-**Goal:** Learn that the hard part is deciding *what* to build, not building it.
+**Goal:** Learn spec-driven development and the Forge workflow on the
+same tiny app.
 
 **Duration:** 2-3 weeks
 
 ### The shift
-In phase 1, you talked to AI and it built things. That works for small projects.
-For anything bigger, you need to think first — and AI is great at helping you
-think.
 
-### Step 1: Add a feature to your project
-Pick something meaningful — not a tweak, a real feature. Something that makes
-you nervous because you're not sure how to do it.
+In Phase 1, you talked to AI and it built things. That works — but it
+doesn't scale. Now you'll learn to write down *what* you want before
+asking AI to build it, and you'll use Forge to automate the pipeline.
 
-Before you write any code, have a conversation with Claude:
-- "I want to add [feature]. Help me think through the design."
-- "What are the tradeoffs? What could go wrong?"
-- "What should the acceptance criteria be — how do I know when it's done?"
-
-Write down what you agree on. This is a **spec** — a clear description of what
-to build and how to know it's working. It doesn't have to be fancy. A few
-paragraphs with bullet points is fine.
-
-### Step 2: Build from the spec
-Now give the spec to Claude Code and let it build. Notice the difference:
-- AI produces better code when you've thought through the requirements first
-- You catch problems earlier because you defined "done" before starting
-- You can evaluate the result against your criteria instead of just vibing
-
-### Step 3: Review what AI built
-This is the most important skill in AI-assisted development: **critical review.**
-
-Read through what Claude wrote. Ask yourself:
-- Does this actually satisfy every acceptance criterion?
-- Did it make assumptions I didn't specify?
-- Are there edge cases it missed?
-- Do the tests actually test the right things?
-
-Ask Claude to explain its choices. Push back when something feels wrong. The AI
-is a collaborator, not an authority.
-
-### Step 4: Do it again
-Add another feature. Same process: think → spec → build → review.
-
-The second time is faster. The third time you start to develop instincts about
-what makes a good spec and what makes a bad one.
-
-### Checkpoint
-- [ ] You've added 2-3 features using the spec-first workflow
-- [ ] You can write a clear spec with acceptance criteria before coding starts
-- [ ] You can critically review AI-generated code and catch issues
-- [ ] You understand the difference between "it works" and "it's correct"
-
----
-
-## Phase 3: The Forge
-
-**Goal:** Experience professional-grade AI-orchestrated development.
-
-**Duration:** 2-3 weeks
-
-### What changes
-Up to now, you've been the orchestrator — you write the spec, you run the AI,
-you review the output. TheForge automates that pipeline:
-
-**Spec → Plan → Dev → Test → Review → Ship**
-
-The coordinator is deterministic Python code. It doesn't use AI to make process
-decisions. AI writes code and writes reviews. The coordinator validates
-boundaries mechanically.
-
-### Step 1: Set up TheForge on a new project
-Start a new project — something slightly more structured. An API with a
-database, a web app with authentication, a CLI tool with configuration.
-Something with enough surface area that you can't hold it all in your head.
+### Step 1: Set up Forge
 
 ```bash
-pip install theforge
 cd your-project
+# Follow the install instructions in TheForge's README:
+# https://github.com/fuzzypete/theforge
 forge init
 ```
 
 Configure `forge.yaml`. Understand what each section controls:
 - `profiles` — which AI models do what (dev, review, planning)
-- `validation` — how to tell if the code works (test command)
+- `validation` — how to tell if the code works (your test command)
 - `retry` — how many attempts before giving up
 
-### Step 2: Write a spec, run forge
-Write a spec for a feature. Use the format you've been practicing — clear
-description, acceptance criteria, testable.
+### Step 2: Your first spec (together)
 
+Write a spec for one small feature — the "one next feature" from your
+project brief, or something even smaller. A spec is just a clear
+description of what to build and how to know it works.
+
+Example spec for a basketball stats app:
+```markdown
+# Add season averages
+
+Show season averages alongside per-game stats when looking up a player.
+
+## Acceptance criteria
+- Season averages display next to game-by-game stats
+- Average is calculated correctly (verified by test)
+- Display is clean when a player has played < 5 games
+```
+
+If this is your first spec, write it together with a mentor or with AI
+help. Ask: "Is this spec clear enough that someone who's never seen my
+code could implement it?"
+
+Run it:
 ```bash
 forge run specs/my-feature.md --verbose
 ```
 
-Watch the pipeline:
-1. **Preflight** — AI assesses complexity and checks if the spec makes sense
-2. **Plan** — AI writes an implementation plan
-3. **Plan Review** — another AI reviews the plan
-4. **Dev** — AI implements the feature
-5. **Validate** — tests run
-6. **Review** — AI(s) review the code against the spec
+Watch the pipeline: preflight, plan, dev, validate, review. Read the
+output. Read the audit file.
 
-Read the log. Read the audit file. Understand why the coordinator made each
-decision.
+### Step 3: Your second spec (with review)
 
-### Step 3: Experience the review cycle
+Write another spec on your own. Before running it, have someone (or AI)
+review it:
+- Are the acceptance criteria testable?
+- Is the scope small enough for one run?
+- Did you miss any edge cases?
+
+Run it. Compare what Forge produced to what you expected.
+
+### Step 4: Your third spec (solo)
+
+Write it, run it, review the output yourself. By now you should be
+developing instincts about what makes a spec that Forge handles well
+vs. one that produces messy results.
+
+### Step 5: Experience the review cycle
+
 When a review comes back with REQUEST_CHANGES, watch what happens:
 - The dev agent gets the findings
 - It fixes the issues
 - Tests run again
 - Review runs again
 
-Sometimes this takes 1 cycle. Sometimes 3. Understanding why reviews fail and
-how the dev agent responds teaches you more about code quality than any book.
+Understanding why reviews fail teaches you more about code quality than
+any textbook.
 
-### Step 4: Multi-model review
-Configure multiple reviewers. Different models catch different things:
-- One model is thorough and conservative
-- Another is fast and catches patterns
-
-Watch how their findings get merged. Notice where they agree and where they
-diverge.
-
-### Step 5: Write specs for your own project
-Go back to your main project from phases 1-2. Write forge specs for new
-features. Run them. Compare the output quality to what you got doing it
-manually.
-
-### Checkpoint
-- [ ] You can configure forge.yaml for a project
-- [ ] You've run 3+ specs through the full pipeline
-- [ ] You can read audit output and understand what happened
-- [ ] You understand the review cycle and what makes reviews pass/fail
-- [ ] You can write specs that produce good results on the first try (mostly)
-- [ ] You've experienced multi-model review
+### Checkpoint questions
+- Can you write a spec that Forge handles well on the first try?
+- What's the difference between a vague spec and a testable one?
+- When a review rejected code, what was wrong and why?
+- What did you learn from reading the audit output?
+- How is the Forge workflow different from just chatting with an AI?
 
 ---
 
-## Phase 4: Enterprise Development
+## Phase 3: Growing Layers
 
-**Goal:** Work on a production codebase using professional development patterns.
+**Goal:** Add structure to your app — but only when you feel the need
+for it.
+
+**Duration:** 3-4 weeks
+
+### The principle
+
+You don't add layers because a textbook says to. You add them because
+your code is telling you it needs them. Each step below solves a real
+problem. If you don't have the problem yet, keep adding features until
+you do.
+
+### Layer 1: "This file is getting messy"
+
+Your app probably lives in one or two files. Keep adding features via
+Forge specs until the main file feels hard to navigate — too many
+functions, unclear what does what.
+
+**The fix:** Extract domain logic into its own module. Your main file
+handles input/output. A separate module handles the actual logic.
+
+Write a Forge spec:
+```markdown
+# Extract domain logic
+
+Move the core logic (calculations, transformations, rules) out of the
+main file into a dedicated module. The main file should only handle
+input/output.
+
+## Acceptance criteria
+- Core logic lives in its own module
+- Main file imports and calls the logic module
+- All existing tests still pass
+- At least one new test exercises the logic module directly
+```
+
+**Why this matters:** When logic is separate from I/O, you can test it
+without running the whole app. You can also change how the app looks
+without breaking what it does.
+
+### Layer 2: "I need to save data"
+
+Your app probably loses everything when it stops running. When you need
+persistence:
+
+**The fix:** Add a data layer. Start simple — a JSON file or SQLite.
+Don't jump to a database server.
+
+Write a spec. Add tests that verify data survives a restart.
+
+**Why this matters:** Separating "how we store data" from "what we do
+with data" means you can swap storage later without rewriting logic.
+
+### Layer 3: "The logic is getting complex"
+
+As features pile up, you'll find that the domain logic module is getting
+big. Different features touch different concepts.
+
+**The fix:** Add a service layer — a place where features live as
+discrete operations that coordinate between domain logic and data.
+
+Write a spec. Add tests at the service level.
+
+**Why this matters:** Services give you a clean place to add features
+without tangling them together.
+
+### Layer 4: "Someone else wants to use this"
+
+Maybe you want a web interface. Maybe a friend wants to use your API.
+Maybe you want to separate frontend from backend.
+
+**The fix:** Add an API boundary. Your services become the backend. A
+new layer becomes the frontend or API surface.
+
+Write a spec. Add tests that call the API.
+
+**Why this matters:** An API boundary means different people (or
+different AIs) can work on frontend and backend independently.
+
+### After each layer
+
+Pause and look at what you built. Your tiny hello app now has:
+- A UI or entry point
+- An API or interface layer
+- Services that coordinate features
+- Domain logic that knows the rules
+- A data layer that persists state
+- Tests at every level
+
+You didn't plan this architecture on day one. You grew it because each
+layer solved a problem you actually had. That's how good architecture
+happens in practice.
+
+### Checkpoint questions
+- Why did you add each layer? What problem did it solve?
+- What would happen if you removed the service layer? What breaks?
+- Can you test your domain logic without starting the app?
+- Can you swap your data storage without changing your domain logic?
+- What did the app look like before, and why is this better?
+
+---
+
+## Phase 4: Real Codebase
+
+**Goal:** Apply everything you've learned to code you didn't write.
 
 **Duration:** Ongoing
 
-### The context shift
-Your own projects are small enough that one person can understand everything.
-Production codebases aren't. You need new skills:
-- Reading code you didn't write
-- Understanding architecture decisions and their constraints
-- Working within existing patterns instead of inventing new ones
-- Writing specs that account for existing code, not greenfield
+### The bridge
+
+Before jumping into a big codebase, try this: leave your own project
+alone for a week. Come back and read the code cold. Write a Forge spec
+for a new feature as if someone else built this app. Run it. Review
+the output.
+
+This simulates what it feels like to work on unfamiliar code — without
+the stakes.
 
 ### Step 1: Codebase orientation
-Before touching anything, spend time understanding:
+
+When you're ready for a real codebase, spend time understanding before
+touching anything:
 - What does this system do? Who uses it?
 - What's the architecture? What talks to what?
 - Where are the tests? What do they cover?
 - What are the conventions? (naming, file structure, error handling)
 
-Use AI to help: "Read through this codebase and explain the architecture to me."
+Use AI to help: "Read through this codebase and explain the architecture
+to me."
 
-### Step 2: Your first guided spec
-Work with your team lead to pick a small, well-scoped feature. Co-author the
-spec together. Run it through forge. Review the output together.
+### Step 2: Guided spec
 
-The goal isn't independence yet — it's seeing how the spec-to-ship workflow
-operates on a real codebase with real constraints.
+Work with your team lead to pick a small, well-scoped feature. Co-author
+the spec together. Run it through Forge. Review the output together.
 
-### Step 3: Solo specs
-Write your own specs. Get them reviewed by humans and AI. Run them through
-forge. Ship the results.
+The goal isn't independence yet — it's seeing how the workflow operates
+on a real codebase with real constraints.
+
+### Step 3: Solo work
+
+Write your own specs. Get them reviewed. Run them through Forge. Ship
+the results.
 
 You're now a developer who uses AI-orchestrated development as a primary
 workflow. The AI writes the code. You make the decisions.
 
-### Checkpoint
-- [ ] You can navigate an unfamiliar codebase with AI assistance
-- [ ] You've shipped features on a production codebase via forge
-- [ ] You can write specs that account for existing architecture
-- [ ] You can review AI-generated code in the context of a larger system
-- [ ] Other developers trust your specs and your reviews
+### Checkpoint questions
+- Can you navigate unfamiliar code and figure out where a feature belongs?
+- How did writing specs for existing code differ from greenfield?
+- What constraints did the existing architecture impose on your feature?
+- What did you learn about the codebase from reading Forge's review output?
 
 ---
 
 ## Principles (revisit these often)
 
-1. **AI is a collaborator, not an authority.** It's often wrong. Your job is to
-   know when.
+1. **AI is a collaborator, not an authority.** It's often wrong. Your job
+   is to know when.
 
 2. **The hard part is deciding what to build.** Coding is increasingly
-   automated. Thinking clearly about requirements, tradeoffs, and edge cases
-   is the skill that matters.
+   automated. Thinking clearly about requirements, tradeoffs, and edge
+   cases is the skill that matters.
 
-3. **Ship early, ship often.** A working thing you can improve beats a perfect
-   thing you never finish.
+3. **Ship early, ship often.** A working thing you can improve beats a
+   perfect thing you never finish.
 
-4. **Specs are conversations.** The best specs come from talking through the
-   problem with AI (or humans), not from sitting alone and writing.
+4. **Specs are conversations.** The best specs come from talking through
+   the problem, not sitting alone and writing.
 
-5. **Review is where you learn.** Reading code — especially code you didn't
-   write — is how you develop judgment. Don't skip review, even when it passes.
+5. **Review is where you learn.** Reading code — especially code you
+   didn't write — is how you develop judgment. Don't skip review.
 
-6. **Every error is a lesson.** When AI generates bad code, when tests fail,
-   when reviews reject — those are the moments you're actually learning. Don't
-   rush past them.
+6. **Every error is a lesson.** When AI generates bad code, when tests
+   fail, when reviews reject — those are the moments you're actually
+   learning. Don't rush past them.
+
+7. **Architecture is earned, not planned.** Add structure when the code
+   demands it, not before. You'll know it's time because something will
+   feel hard that shouldn't be.
